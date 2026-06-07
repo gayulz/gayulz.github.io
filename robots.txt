@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gayulz.github.io/WhatDevice/sitemap.xml
