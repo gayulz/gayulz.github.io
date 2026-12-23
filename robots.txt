@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://gayulz.github.io/WhatDevice/sitemap.xml
+Sitemap: https://gayulz.github.io/dev-welfare-office/sitemap.xml
