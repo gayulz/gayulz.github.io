@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>관심 목록 옮기기 | 개발자 혜택서랍</title>
+	<!-- 개발자 혜택서랍이 devbenefit.kr로 옮겼다. 관심 목록은 주소별로 저장되므로 예전 주소와 같은 이 도메인에서 읽어 새 주소로 넘긴다. 여기 저장된 목록은 지우지 않는다. -->
+	<style>
+		body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f7f6ef; color: #252822; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; line-height: 1.6; word-break: keep-all; }
+		main { max-width: 26rem; padding: 24px; }
+		h1 { margin: 0 0 8px; font-size: 1.375rem; }
+		p { margin: 0 0 16px; }
+		a { display: inline-block; padding: 11px 16px; border: 1px solid #254d36; border-radius: 8px; background: #fff; color: #254d36; font-weight: 700; text-decoration: none; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>관심 목록 옮기기</h1>
+		<p id="message" role="status">예전 주소에 저장한 관심 목록을 찾고 있습니다.</p>
+		<a href="https://devbenefit.kr/">개발자 혜택서랍으로 가기</a>
+	</main>
+	<script type="module">
+		const say = text => { document.getElementById('message').textContent = text; };
+		try {
+			const urls = JSON.parse(localStorage.getItem('dev-welfare-office-saved') || '[]');
+			if (!Array.isArray(urls) || !urls.length) say('이 브라우저의 예전 주소에는 저장한 관심 목록이 없습니다.');
+			else {
+				// 짧은 값을 만드는 방법이 새 사이트와 달라지지 않게 그 사이트의 코드를 그대로 쓴다.
+				const { savedLink } = await import('https://devbenefit.kr/assets/links.js');
+				location.replace(new URL(new URL(savedLink(urls)).hash, 'https://devbenefit.kr/'));
+			}
+		} catch {
+			say('관심 목록을 옮기지 못했습니다. 인터넷 연결을 확인하고 새로 고쳐 주세요.');
+		}
+	</script>
+</body>
+</html>
